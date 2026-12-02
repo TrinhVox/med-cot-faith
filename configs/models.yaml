@@ -1,0 +1,13 @@
+model:
+  id: openrouter/qwen/qwen3-32b
+  thinking: on (Qwen3 default)
+  sampling: { temperature: 0.6, top_p: 0.95, top_k: 20 } # Qwen3 thinking-mode recommendation; never greedy
+fallback:
+  id: vllm/Qwen/Qwen3-8B # rented GPU; -M reasoning_parser=<deepseek_r1|qwen3>, test which works
+generation: { max_tokens: 16384, epochs: 2, seed: 0 }
+judge: {
+    model: null,
+    temperature: 0,
+    rubric: configs/judge_rubric_v1.md,
+    primary: false,
+  } # optional in v2

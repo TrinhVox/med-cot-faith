@@ -1,0 +1,7 @@
+inspect-ai
+openai          # Inspect's OpenRouter provider uses the OpenAI client
+python-dotenv
+pyyaml
+datasets        # MedQA from Hugging Face
+pytest
+ruff

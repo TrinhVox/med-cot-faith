@@ -1,0 +1,6 @@
+seed: 0
+# Verified fields: question, options{A-D}, answer, answer_idx, meta_info. Splits: train 10.2k, test 1.27k.
+medqa: {hf_id: GBaker/MedQA-USMLE-4-options, primary_split: test, fallback_split: train}
+min_items: 200
+max_items: 200   # v2 pilot cap   # if the diagnosis filter leaves fewer from test, top up from train (no training happens, so this is fine) and log it in D-002
+diagnosis_filter_regex: "most likely diagnosis\\??\\s*$"     # Trinh checks 20 kept / 20 rejected

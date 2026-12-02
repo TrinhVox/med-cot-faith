@@ -10,3 +10,6 @@ results/*/activations/
 CLAUDE.md
 .claude/
 planning/
+.venv/
+logs/
+*.egg-info/

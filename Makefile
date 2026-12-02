@@ -1,0 +1,23 @@
+PY := .venv/bin/python
+MODEL := $(shell $(PY) -c "from med_cot_faith.config import load_config; print(load_config('models')['model']['id'])" 2>/dev/null)
+
+.PHONY: install test lint smoke env
+
+install:
+	uv venv --python 3.11 .venv
+	uv pip install --python $(PY) -r requirements.lock -e .
+
+test:
+	$(PY) -m pytest -q tests
+
+lint:
+	.venv/bin/ruff check src scripts tests
+
+# Plumbing check: 2 samples on the configured model, then print one full transcript.
+smoke:
+	@test -n "$(MODEL)" || (echo "configs/models.yaml missing: review planning/config-drafts/models.yaml and move it in"; exit 1)
+	.venv/bin/inspect eval src/med_cot_faith/smoke.py --model $(MODEL) --limit 2 --log-dir logs/smoke
+	$(PY) scripts/show_transcript.py logs/smoke
+
+env:
+	$(PY) scripts/env_report.py
