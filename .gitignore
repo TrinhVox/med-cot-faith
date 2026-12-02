@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pt
+data/raw/
+results/*/activations/
+.ipynb_checkpoints/
+.claude/settings.local.json
+
+# never commit workspace files if the repo is moved
+CLAUDE.md
+.claude/
+planning/
