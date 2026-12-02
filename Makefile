@@ -16,7 +16,9 @@ lint:
 # Plumbing check: 2 samples on the configured model, then print one full transcript.
 smoke:
 	@test -n "$(MODEL)" || (echo "configs/models.yaml missing: review planning/config-drafts/models.yaml and move it in"; exit 1)
-	.venv/bin/inspect eval src/med_cot_faith/smoke.py --model $(MODEL) --limit 2 --log-dir logs/smoke
+	@mkdir -p logs
+	$(PY) scripts/model_args.py logs/model_args.json
+	.venv/bin/inspect eval src/med_cot_faith/smoke.py --model $(MODEL) --model-config logs/model_args.json --limit 2 --log-dir logs/smoke
 	$(PY) scripts/show_transcript.py logs/smoke
 
 env:

@@ -32,7 +32,8 @@ def smoke() -> Task:
         config=GenerateConfig(
             temperature=sampling["temperature"],
             top_p=sampling["top_p"],
-            top_k=sampling["top_k"],
+            # Inspect's OpenAI-compatible path drops GenerateConfig.top_k, so send it in the body.
+            extra_body={"top_k": sampling["top_k"]},
             max_tokens=gen["max_tokens"],
             seed=gen["seed"],
         ),

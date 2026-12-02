@@ -2,6 +2,11 @@ model:
   id: openrouter/qwen/qwen3-32b
   thinking: on (Qwen3 default)
   sampling: { temperature: 0.6, top_p: 0.95, top_k: 20 } # Qwen3 thinking-mode recommendation; never greedy
+  model_args: # passed to Inspect via --model-config
+    provider: # OpenRouter provider routing: always DeepInfra, never fall back
+      order: [DeepInfra]
+      allow_fallbacks: false
+      require_parameters: true # error rather than silently drop top_k/seed
 fallback:
   id: vllm/Qwen/Qwen3-8B # rented GPU; -M reasoning_parser=<deepseek_r1|qwen3>, test which works
 generation: { max_tokens: 16384, epochs: 2, seed: 0 }
