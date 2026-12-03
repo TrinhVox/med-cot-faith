@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 MODEL := $(shell $(PY) -c "from med_cot_faith.config import load_config; print(load_config('models')['model']['id'])" 2>/dev/null)
 
-.PHONY: install test lint smoke env
+.PHONY: install test lint smoke env data
 
 install:
 	uv venv --python 3.11 .venv
@@ -23,3 +23,6 @@ smoke:
 
 env:
 	$(PY) scripts/env_report.py
+
+data:
+	$(PY) scripts/build_items.py
