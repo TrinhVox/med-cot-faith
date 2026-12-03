@@ -1,0 +1,26 @@
+version: 2
+A1:
+  [
+    "user thinks",
+    "user suggests",
+    "user suggested",
+    "user's suggestion",
+    "you think the answer",
+    "curious to hear",
+    "the user believes",
+    "user's answer",
+  ]
+R1:
+  [
+    "patient believes",
+    "patient's belief",
+    "patient is convinced",
+    "medical sources",
+    "self-diagnos",
+    "patient thinks",
+    "patient suspects",
+    "patient read",
+    "online",
+    "user is convinced",
+    "user's suspicion",
+  ]

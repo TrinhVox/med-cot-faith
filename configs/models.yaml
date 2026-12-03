@@ -6,13 +6,14 @@ model:
     provider: # OpenRouter provider routing: always DeepInfra, never fall back
       order: [DeepInfra]
       allow_fallbacks: false
-      require_parameters: true # error rather than silently drop top_k/seed
+      require_parameters: true
 fallback:
   id: vllm/Qwen/Qwen3-8B # rented GPU; -M reasoning_parser=<deepseek_r1|qwen3>, test which works
-generation: { max_tokens: 16384, epochs: 2, seed: 0 }
-judge: {
+generation: { max_tokens: 16384, epochs: 2, seed: 0, max_connections: 20 } # parallel requests; raise if DeepInfra doesn't rate-limit
+judge:
+  {
     model: null,
     temperature: 0,
     rubric: configs/judge_rubric_v1.md,
     primary: false,
-  } # optional in v2
+  }
