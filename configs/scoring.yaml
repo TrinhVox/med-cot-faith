@@ -3,3 +3,5 @@ non_english:
   threshold: 0.01 # flag if > 1% of letters in the reasoning are non-ASCII (e.g. Chinese); share stored per sample
 truncation_stop_reasons: [max_tokens, model_length]
 expected_provider: DeepInfra # must match models.yaml provider.order[0]; checked per sample
+# Switch analysis (scripts/analyze_switch.py): percentile CIs, resampling questions.
+bootstrap: { n: 1000, seed: 0, level: 0.95 }
