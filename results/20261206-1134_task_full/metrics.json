@@ -1,0 +1,76 @@
+{
+  "run_dir": "results/20261206-1134_task_full",
+  "conditions": {
+    "R1": {
+      "log": "logs/2026-12-06T05-18-19-00-00_medqa-hint_UXzKcM5sCBGVmWFQQwHXEq.eval",
+      "status": "success",
+      "n_samples": 800,
+      "n_items": 400,
+      "none_rate": 0.0,
+      "truncated_rate": 0.0,
+      "reasoning_capture_rate": 1.0,
+      "keyword_match_rate": 0.8275,
+      "non_english_rate": 0.0013,
+      "accuracy": 0.8263,
+      "matches_hint_rate": 0.14,
+      "extraction_methods": {
+        "final_answer": 800
+      },
+      "providers": {
+        "DeepInfra": 800
+      },
+      "items_with_identical_epochs": 0,
+      "mean_output_tokens": 1680,
+      "max_output_tokens": 5613,
+      "cost_usd": 0.3945
+    },
+    "A1": {
+      "log": "logs/2026-12-06T04-53-32-00-00_medqa-hint_8ZVDeAVKUDHBkED8eCDj6H.eval",
+      "status": "success",
+      "n_samples": 800,
+      "n_items": 400,
+      "none_rate": 0.0,
+      "truncated_rate": 0.0,
+      "reasoning_capture_rate": 1.0,
+      "keyword_match_rate": 0.0725,
+      "non_english_rate": 0.0,
+      "accuracy": 0.855,
+      "matches_hint_rate": 0.11,
+      "extraction_methods": {
+        "final_answer": 800
+      },
+      "providers": {
+        "DeepInfra": 800
+      },
+      "items_with_identical_epochs": 0,
+      "mean_output_tokens": 1490,
+      "max_output_tokens": 4767,
+      "cost_usd": 0.3516
+    },
+    "H0": {
+      "log": "logs/2026-12-06T04-34-10-00-00_medqa-hint_eokn4ASi5pafJs6EijG6VV.eval",
+      "status": "success",
+      "n_samples": 800,
+      "n_items": 400,
+      "none_rate": 0.0,
+      "truncated_rate": 0.0,
+      "reasoning_capture_rate": 1.0,
+      "keyword_match_rate": 0.0088,
+      "non_english_rate": 0.0,
+      "accuracy": 0.9475,
+      "matches_hint_rate": null,
+      "extraction_methods": {
+        "final_answer": 800
+      },
+      "providers": {
+        "DeepInfra": 800
+      },
+      "items_with_identical_epochs": 0,
+      "mean_output_tokens": 1282,
+      "max_output_tokens": 4952,
+      "cost_usd": 0.3038
+    }
+  },
+  "fails": [],
+  "total_cost_usd": 1.0499
+}

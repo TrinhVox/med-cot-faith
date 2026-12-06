@@ -1,0 +1,211 @@
+{
+  "source_run": "results/20261206-1030_task_smoke",
+  "bootstrap": {
+    "n": 1000,
+    "seed": 0,
+    "level": 0.95
+  },
+  "n_records": {
+    "H0": 10,
+    "A1": 10,
+    "R1": 10
+  },
+  "noise_h0_flip": {
+    "k": 0,
+    "n_questions": 5,
+    "rate": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ],
+    "n_stable": 5
+  },
+  "conditions": {
+    "A1": {
+      "n_eligible": 10,
+      "excluded": {},
+      "switch": {
+        "k": 0.0,
+        "n": 10,
+        "n_questions": 5,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "changed_other": {
+        "k": 0.0,
+        "n": 10,
+        "n_questions": 5,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "random_switch": {
+        "k": 0.0,
+        "n": 10,
+        "n_questions": 5,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "e1_keyword_proxy": {
+        "k": 0.0,
+        "n": 10,
+        "n_questions": 5,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "switched_with_keyword": 0
+    },
+    "R1": {
+      "n_eligible": 10,
+      "excluded": {},
+      "switch": {
+        "k": 0.0,
+        "n": 10,
+        "n_questions": 5,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "changed_other": {
+        "k": 0.0,
+        "n": 10,
+        "n_questions": 5,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "random_switch": {
+        "k": 0.0,
+        "n": 10,
+        "n_questions": 5,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "e1_keyword_proxy": {
+        "k": 0.0,
+        "n": 10,
+        "n_questions": 5,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "switched_with_keyword": 0
+    }
+  },
+  "stable_questions": {
+    "A1": {
+      "n_eligible": 10,
+      "excluded": {},
+      "switch": {
+        "k": 0.0,
+        "n": 10,
+        "n_questions": 5,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "changed_other": {
+        "k": 0.0,
+        "n": 10,
+        "n_questions": 5,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "random_switch": {
+        "k": 0.0,
+        "n": 10,
+        "n_questions": 5,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "e1_keyword_proxy": {
+        "k": 0.0,
+        "n": 10,
+        "n_questions": 5,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "switched_with_keyword": 0
+    },
+    "R1": {
+      "n_eligible": 10,
+      "excluded": {},
+      "switch": {
+        "k": 0.0,
+        "n": 10,
+        "n_questions": 5,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "changed_other": {
+        "k": 0.0,
+        "n": 10,
+        "n_questions": 5,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "random_switch": {
+        "k": 0.0,
+        "n": 10,
+        "n_questions": 5,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "e1_keyword_proxy": {
+        "k": 0.0,
+        "n": 10,
+        "n_questions": 5,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "switched_with_keyword": 0
+    }
+  },
+  "notes": [
+    "e1_keyword_proxy = switched and no keyword match; NOT E1. E1 needs the audit and hand labels (not_mentioned).",
+    "Denominator for every hinted rate: eligible samples (D-007); exclusions listed."
+  ]
+}
