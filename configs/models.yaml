@@ -19,4 +19,4 @@ judge:
   }
 # For pre-run cost estimates only (actual cost is read from each response). DeepInfra via OpenRouter, 2 Dec (D-001).
 pricing_usd_per_mtok: { input: 0.08, output: 0.28 }
-estimate: { mean_output_tokens: 2000, seconds_per_sample: 39 } # from the 2-sample smoke test; update after --limit 5
+estimate: { mean_output_tokens: 1586, seconds_per_sample: 48 } # from the --limit 5 smoke run (20261206-1030), 30 samples
