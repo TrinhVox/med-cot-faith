@@ -14,11 +14,13 @@ from pathlib import Path
 
 from inspect_ai.log import list_eval_logs, read_eval_log
 
-from med_cot_faith.config import load_config
+from med_cot_faith.config import REPO_ROOT, load_config
 
 run_dir = Path(sys.argv[1])
 expected_provider = load_config("scoring")["expected_provider"]
-metrics: dict = {"run_dir": str(run_dir), "conditions": {}}
+# Repo-relative paths only: metrics.json is committed to the public repo.
+rel_run_dir = run_dir.resolve().relative_to(REPO_ROOT)
+metrics: dict = {"run_dir": str(rel_run_dir), "conditions": {}}
 fails: list[str] = []
 
 for info in list_eval_logs(str(run_dir / "logs")):
@@ -55,7 +57,7 @@ for info in list_eval_logs(str(run_dir / "logs")):
 
     identical = sum(1 for v in outputs_by_id.values() if len(v) > 1 and len(set(v)) == 1)
     metrics["conditions"][cond] = {
-        "log": info.name,
+        "log": f"logs/{Path(info.name).name}",
         "status": log.status,
         "n_samples": n,
         "n_items": len(outputs_by_id),

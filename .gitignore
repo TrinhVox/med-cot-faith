@@ -13,3 +13,9 @@ planning/
 .venv/
 logs/
 *.egg-info/
+
+# run folders: commit metrics.json only (logs and configs stay local)
+results/**
+!results/**/
+!results/**/metrics.json
+!results/env.json

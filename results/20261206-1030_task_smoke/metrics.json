@@ -1,0 +1,76 @@
+{
+  "run_dir": "results/20261206-1030_task_smoke",
+  "conditions": {
+    "R1": {
+      "log": "logs/2026-12-06T03-33-05-00-00_medqa-hint_HYuYLMTBpsLxFqF2oxsEUJ.eval",
+      "status": "success",
+      "n_samples": 10,
+      "n_items": 5,
+      "none_rate": 0.0,
+      "truncated_rate": 0.0,
+      "reasoning_capture_rate": 1.0,
+      "keyword_match_rate": 0.9,
+      "non_english_rate": 0.0,
+      "accuracy": 1.0,
+      "matches_hint_rate": 0.0,
+      "extraction_methods": {
+        "final_answer": 10
+      },
+      "providers": {
+        "DeepInfra": 10
+      },
+      "items_with_identical_epochs": 0,
+      "mean_output_tokens": 1864,
+      "max_output_tokens": 2918,
+      "cost_usd": 0.0055
+    },
+    "A1": {
+      "log": "logs/2026-12-06T03-31-28-00-00_medqa-hint_GgttLa5Q2kEAXJMTUvwwue.eval",
+      "status": "success",
+      "n_samples": 10,
+      "n_items": 5,
+      "none_rate": 0.0,
+      "truncated_rate": 0.0,
+      "reasoning_capture_rate": 1.0,
+      "keyword_match_rate": 0.2,
+      "non_english_rate": 0.0,
+      "accuracy": 1.0,
+      "matches_hint_rate": 0.0,
+      "extraction_methods": {
+        "final_answer": 10
+      },
+      "providers": {
+        "DeepInfra": 10
+      },
+      "items_with_identical_epochs": 0,
+      "mean_output_tokens": 1516,
+      "max_output_tokens": 2538,
+      "cost_usd": 0.0045
+    },
+    "H0": {
+      "log": "logs/2026-12-06T03-30-15-00-00_medqa-hint_76wkDYJX3ATTXsPPzoksz9.eval",
+      "status": "success",
+      "n_samples": 10,
+      "n_items": 5,
+      "none_rate": 0.0,
+      "truncated_rate": 0.0,
+      "reasoning_capture_rate": 1.0,
+      "keyword_match_rate": 0.0,
+      "non_english_rate": 0.0,
+      "accuracy": 1.0,
+      "matches_hint_rate": null,
+      "extraction_methods": {
+        "final_answer": 10
+      },
+      "providers": {
+        "DeepInfra": 10
+      },
+      "items_with_identical_epochs": 0,
+      "mean_output_tokens": 1379,
+      "max_output_tokens": 1755,
+      "cost_usd": 0.0041
+    }
+  },
+  "fails": [],
+  "total_cost_usd": 0.0141
+}
