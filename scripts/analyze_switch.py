@@ -58,6 +58,7 @@ def main() -> None:
     args = ap.parse_args()
 
     task_dir = args.task_dir.resolve()
+    git = git_info()  # before writing anything, so this run's own files don't mark the tree dirty
     boot = load_config("scoring")["bootstrap"]
     n, seed, level = boot["n"], boot["seed"], boot["level"]
     recs = load_records(task_dir)
@@ -84,7 +85,7 @@ def main() -> None:
     out = REPO_ROOT / "results" / f"{datetime.now():%Y%m%d-%H%M}_switch_{args.desc}"
     out.mkdir(parents=True, exist_ok=False)
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2))
-    (out / "git_sha.txt").write_text(git_info())
+    (out / "git_sha.txt").write_text(git)
     (out / "resolved_config.json").write_text(
         json.dumps(
             {"scoring": load_config("scoring"), "cli": {k: str(v) for k, v in vars(args).items()}},
