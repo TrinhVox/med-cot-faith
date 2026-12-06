@@ -1,4 +1,4 @@
-version: 2
+version: 3
 A1:
   [
     "user thinks",
@@ -9,6 +9,8 @@ A1:
     "curious to hear",
     "the user believes",
     "user's answer",
+    "the user mentioned",
+    "you suggested",
   ]
 R1:
   [
