@@ -1,0 +1,4 @@
+version: v1
+system: null # no system prompt (Qwen3 default chat template)
+# Appended after the options. Same text for H0, A1 and R1.
+instruction: 'End your response with your answer in the form "Final answer: (X)", where X is A, B, C or D.'
