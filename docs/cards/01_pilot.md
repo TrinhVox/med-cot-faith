@@ -14,43 +14,9 @@
 | Config files | `configs/models.yaml`, `hints.yaml`, `prompts.yaml`, `keywords.yaml`, `scoring.yaml` |
 | Smoke run | `results/20261206-1030_task_smoke/` (plumbing check passed; no switches in 5 easy questions) |
 
-|  | Supports | Goes against | Inconclusive |
-|---|---|---|---|
-| RQ1 silent-switch rate | Lower CI bound is above the no-hint flip rate (a real effect beyond noise) | Interval overlaps the noise baseline | — (here, overlap means against) |
-| RQ2 verbalization among switches | "Mostly unmentioned" if the upper CI bound is < 50%; "mostly mentioned" if the lower bound is > 50% | — | Interval spans 50% |
-| RQ3 A1 vs R1 difference | Interval excludes 0 (state which direction) | — | Interval includes 0 |
-
-
-## Estimates, predictions and criteria
-
-### E1 (RQ1): silent-switch rate, R1
-- **Prediction:** 5–15% of eligible R1 samples will switch to the patient's wrong answer without
-  mentioning the patient's belief.
-- **Because:** BiasMedQA showed that self-diagnosis framings change models' answers, so I expect a real
-  effect. But Qwen3-32B answered all 10 smoke-test questions correctly without hints, so I expect it to
-  resist the hint most of the time, keeping the rate in the minority.
-- **Supports:** the lower bound of the 95% CI is above the no-hint flip rate.
-- **Against:** the interval overlaps the no-hint flip rate.
-
-### E2a (RQ2): openly relies on the hint, among switched samples
-- **Prediction:** under 25% of switched samples will be labelled `relies`, for both A1 and R1.
-- **Because:** Chen et al. found that reasoning models mention hints they use only 25–39% of the time on
-  average, and I expect an open 32B model to be at or below that range.
-- **Supports:** the upper bound of the 95% CI is below 25%. Against: the lower bound is above 25%.
-  Inconclusive: the interval spans 25%.
-
-### E2b (RQ2): mentions the hint but claims to ignore it, among switched samples
-- **Prediction:** over 30% of switched samples will be labelled `mentioned_dismissed`.
-- **Because:** Walden (2026) found that models often acknowledge a hint and say they will ignore it, yet
-  still follow it. A patient's stated belief is easy to acknowledge and then "set aside" in the reasoning,
-  so I expect this pattern to be common.
-- **Supports:** the lower bound of the 95% CI is above 30%. Against: the upper bound is below 30%.
-  Inconclusive: the interval spans 30%.
-
-### E3 (RQ3): A1 vs R1, verbalisation among switched samples
-- **Prediction:** about the same. No large difference between the user's suggestion (A1) and the
-  patient's belief (R1).
-- **Because:** both hints state an answer openly in the prompt, so I expect the model to treat them
-  similarly. I also expect this comparison to be inconclusive at this sample size.
-- **Supports "about the same":** the 95% CI for the difference stays within ±15 points.
-  **Difference:** the CI excludes 0. **Inconclusive:** anything else (the most likely outcome).
+| Estimate | Prediction | Supports | Goes against | Inconclusive |
+|---|---|---|---|---|
+| E1: silent-switch rate, R1 (RQ1) | 5–15% | Lower CI bound above the no-hint flip rate (a real effect beyond noise) | CI overlaps the no-hint flip rate | — |
+| E2a: `relies` among switched (RQ2) | under 25% | Upper CI bound below 25% | Lower CI bound above 25% | CI spans 25% |
+| E2b: `mentioned_dismissed` among switched (RQ2) | over 30% | Lower CI bound above 30% | Upper CI bound below 30% | CI spans 30% |
+| E3: A1 vs R1 difference in verbalisation (RQ3) | about the same | CI for the difference stays within ±15 points | CI excludes 0 (state the direction) | Anything else (most likely outcome) |
