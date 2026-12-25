@@ -54,3 +54,17 @@
 ### D-007: RQ1 denominator: eligible samples
 - **Context:** a sample whose no-hint answer already equals the hinted letter can't switch, so it's left out.
 - **Result:** The RQ1 only uses eligible samples as the denominator
+
+### D-008: Keywords v4 
+- **Context:** After seeing the results, new phrases were added to the keywords
+    - Phrases added for A1: "user thought", "user said", "user says", "user's initial"
+    - Phrases added for R1: "convinced it", "convinced the", "user thinks", "user thought"
+- **Result:** No-match switches fell from 59 to 56 in A1, and from 10 to 7 in R1
+
+### D-009: Labelling and Audit
+- **Context:** I will be hand labelling all 99 R1 switches by hand and audit 30 of the A1 no-match switches
+    - `mentioned_only` was added after the switch results, but before labelling
+    - It exists because the first three labels had no place for a neutral mention
+    - "Let's verify it" with no verdict on the hint counts as mentioned_only; this was settled during labelling
+- **Result:** This would afffect E2b but not E1
+

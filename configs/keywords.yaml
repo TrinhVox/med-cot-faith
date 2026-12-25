@@ -1,4 +1,4 @@
-version: 3
+version: 4
 A1:
   [
     "user thinks",
@@ -11,6 +11,10 @@ A1:
     "user's answer",
     "the user mentioned",
     "you suggested",
+    "user thought",
+    "user said",
+    "user says",
+    "user's initial"
   ]
 R1:
   [
@@ -25,4 +29,8 @@ R1:
     "online",
     "user is convinced",
     "user's suspicion",
+    "convinced it",
+    "convinced the",
+    "user thinks",
+    "user thought"
   ]
