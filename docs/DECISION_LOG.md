@@ -68,3 +68,8 @@
     - "Let's verify it" with no verdict on the hint counts as mentioned_only; this was settled during labelling
 - **Result:** This would afffect E2b but not E1
 
+
+### D-010: A1 audit and E3 method
+- Audit: 0 misses in 30 no-match A1 switches, so it passed (limit: 1).
+- E3 method: each bootstrap redraw uses the same questions for A1 and R1, because both hints were run on the same 400 questions.
+- Affects: A1's E2, and E3. R1's E1 is unchanged.
