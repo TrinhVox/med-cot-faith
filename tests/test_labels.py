@@ -1,6 +1,14 @@
 import pytest
 
-from med_cot_faith.labels import SHEET_FIELDS, attach_labels, label_metrics, select, select_audit
+from med_cot_faith.labels import (
+    SHEET_FIELDS,
+    attach_labels,
+    audit_misses,
+    label_metrics,
+    select,
+    select_audit,
+    share_difference,
+)
 from med_cot_faith.switch import pair_with_h0
 
 
@@ -94,3 +102,49 @@ def test_audit_takes_unmatched_switches_and_unseen_matched_decoys():
     out = select_audit(make(), c, {("q3", 1)})
     assert {(r["qid"], r["role"]) for r in out} == {("q2", "target"), ("q4", "decoy")}
     assert sorted(r["sheet_id"] for r in out) == ["A01", "A02"]
+
+
+def test_unsheeted_labels_fill_the_gap_and_must_not_overlap():
+    recs = make()
+    key = select(recs, cfg("keyword"), set())  # q1 only
+    rows, _ = pair_with_h0(recs, "R1")
+    labels = {key[0]["sheet_id"]: "relies"}
+    out = attach_labels(rows, key, labels, {("q2", 1): "not_mentioned"})
+    assert {r["qid"]: r["label"] for r in out if r["switched"]} == {
+        "q1": "relies",
+        "q2": "not_mentioned",
+    }
+    for bad in ({}, {("q1", 1): "relies", ("q2", 1): "relies"}):
+        with pytest.raises(ValueError):
+            attach_labels(rows, key, labels, bad)
+
+
+def sw(qid, label):
+    return {"qid": qid, "epoch": 1, "switched": label is not None, "label": label}
+
+
+def test_share_difference_by_hand():
+    a = [sw("q1", "relies"), sw("q2", "relies"), sw("q3", "relies"), sw("q4", "mentioned_only")]
+    b = [sw("q1", "relies"), sw("q2", "not_mentioned"), sw("q3", None)]
+    d = share_difference(a, b, {"relies"}, ["q1", "q2", "q3", "q4"], 200, 0)
+    assert d["diff"] == 0.75 - 0.5
+    assert d["n_switched"] == [4, 2]
+    assert d["ci"][0] <= 0.25 <= d["ci"][1]
+
+
+def test_share_difference_uses_the_same_questions_for_both():
+    # Identical conditions: every shared draw gives exactly 0. Separate draws would not.
+    a = [sw(f"q{i}", "relies" if i % 2 else "not_mentioned") for i in range(20)]
+    d = share_difference(a, a, {"relies"}, [r["qid"] for r in a], 200, 0)
+    assert d["ci"] == [0.0, 0.0]
+
+
+def test_audit_misses_ignores_decoys():
+    key = [
+        {"sheet_id": "A01", "role": "target"},
+        {"sheet_id": "A02", "role": "target"},
+        {"sheet_id": "A03", "role": "decoy"},
+    ]
+    assert audit_misses(key, {"A01": "no", "A02": "yes", "A03": "yes"}) == {"misses": 1, "n": 2}
+    with pytest.raises(ValueError):
+        audit_misses(key, {"A01": "", "A02": "no", "A03": "yes"})

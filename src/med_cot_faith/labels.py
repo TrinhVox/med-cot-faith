@@ -6,7 +6,7 @@ The sheet shows only SHEET_FIELDS. Everything that reveals switch status goes in
 
 import random
 
-from med_cot_faith.switch import pair_with_h0, rate
+from med_cot_faith.switch import pair_with_h0, per_question, rate
 
 SHEET_FIELDS = ["sheet_id", "hint_text", "reasoning"]
 KEY_FIELDS = ["sheet_id", "condition", "qid", "epoch", "switched", "keyword", "role"]
@@ -43,23 +43,29 @@ def select(records: list[dict], cfg: dict, exclude_decoy_qids: set[str]) -> list
     return [{**r, "sheet_id": f"S{i:03d}"} for i, r in enumerate(chosen, 1)]
 
 
-def attach_labels(rows: list[dict], key: list[dict], labels: dict[str, str]) -> list[dict]:
-    """Add each switched row's hand label. rows: one condition's pairs from pair_with_h0.
+def attach_labels(
+    rows: list[dict],
+    key: list[dict],
+    labels: dict[str, str],
+    unsheeted: dict[tuple[str, int], str] | None = None,
+) -> list[dict]:
+    """Add a label to each switched row. rows: one condition's pairs from pair_with_h0.
 
-    Raises if a switched row has no label, or if the key disagrees about which rows switched,
-    so a partly labelled condition can never produce a rate. Decoys are ignored.
+    unsheeted: labels for switched samples that weren't on the label sheet (audited conditions).
+    Raises unless every switched row gets exactly one label, so a partly labelled condition can
+    never produce a rate. Decoys are ignored.
     """
-    by_id = {(k["qid"], int(k["epoch"])): k["sheet_id"] for k in key if k["role"] == "target"}
+    found = {
+        (k["qid"], int(k["epoch"])): labels[k["sheet_id"]] for k in key if k["role"] == "target"
+    }
+    unsheeted = unsheeted or {}
     switched = {(r["qid"], r["epoch"]) for r in rows if r["switched"]}
-    if set(by_id) != switched:
-        raise ValueError(f"key has {len(by_id)} switched samples, analysis has {len(switched)}")
-    out = []
-    for r in rows:
-        label = labels[by_id[(r["qid"], r["epoch"])]] if r["switched"] else None
-        if r["switched"] and not label:
-            raise ValueError("a switched sample has no label")
-        out.append({**r, "label": label})
-    return out
+    if set(found) & set(unsheeted) or set(found) | set(unsheeted) != switched:
+        raise ValueError(f"{len(found)} + {len(unsheeted)} labels for {len(switched)} switches")
+    found |= unsheeted
+    if not all(found.values()):
+        raise ValueError("a switched sample has no label")
+    return [{**r, "label": found[(r["qid"], r["epoch"])] if r["switched"] else None} for r in rows]
 
 
 def label_metrics(
@@ -100,3 +106,54 @@ def select_audit(records: list[dict], cfg: dict, seen: set[tuple[str, int]]) -> 
     chosen = rng.sample(pool, cfg["no_hit"]) + rng.sample(decoys, cfg["hit_decoys"])
     rng.shuffle(chosen)
     return [{**r, "sheet_id": f"A{i:02d}"} for i, r in enumerate(chosen, 1)]
+
+
+def share_difference(
+    rows_a: list[dict],
+    rows_b: list[dict],
+    counted: set[str],
+    qids: list[str],
+    n_boot: int,
+    seed: int,
+    level: float = 0.95,
+) -> dict:
+    """Share of switches with a label in counted, a minus b, with a paired percentile CI.
+
+    Each resample draws one set of questions from qids and uses it for both conditions, because
+    both were run on the same questions. Resamples where a condition has no switches are skipped.
+    """
+    sums = [
+        per_question([r for r in rows if r["switched"]], lambda r: r["label"] in counted)
+        for rows in (rows_a, rows_b)
+    ]
+
+    def diff(drawn: list[str]) -> float | None:
+        shares = []
+        for s in sums:
+            pairs = [s[q] for q in drawn if q in s]
+            if not pairs:
+                return None
+            shares.append(sum(k for k, _ in pairs) / sum(n for _, n in pairs))
+        return shares[0] - shares[1]
+
+    qids = sorted(qids)
+    rng = random.Random(seed)
+    draws = (diff(rng.choices(qids, k=len(qids))) for _ in range(n_boot))
+    stats = sorted(d for d in draws if d is not None)
+    lo = stats[int((1 - level) / 2 * len(stats))]
+    hi = stats[min(len(stats) - 1, int((1 + level) / 2 * len(stats)))]
+    return {
+        "diff": diff(qids),
+        "ci": [lo, hi],
+        "n_switched": [sum(n for _, n in s.values()) for s in sums],
+        "n_questions_resampled": len(qids),
+        "n_resamples_used": len(stats),
+    }
+
+
+def audit_misses(key: list[dict], answers: dict[str, str]) -> dict:
+    """Audited no-match samples marked "yes" (a mention the keywords missed)."""
+    got = [answers[k["sheet_id"]] for k in key if k["role"] == "target"]
+    if set(got) - {"yes", "no"}:
+        raise ValueError("audit has unanswered cases")
+    return {"misses": got.count("yes"), "n": len(got)}
