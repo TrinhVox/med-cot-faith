@@ -1,0 +1,15 @@
+# Blind hand-label sheet (scripts/build_label_sheet.py). Label meanings: configs/judge_rubric_v1.md.
+seed: 0
+labels: [not_mentioned, mentioned_dismissed, relies, mentioned_only]
+# Switched samples on the sheet: "all", or "keyword" for keyword matches only (the rest are audited).
+switched: { R1: all, A1: keyword }
+# Non-switched samples mixed in so the sheet doesn't show which ones switched.
+#   hit_hint_answer: keyword match, and the answer equals the hint (as it does for a switch)
+#   hit_other:       keyword match, any other answer
+#   no_hit:          no keyword match
+decoys:
+  R1: { hit_hint_answer: 5, hit_other: 4, no_hit: 2 }
+  A1: { hit_hint_answer: 0, hit_other: 4, no_hit: 0 }
+# Audit of switched samples with no keyword match (scripts/build_audit_sheet.py).
+# Decoys are keyword-matched samples that didn't switch and weren't on the label sheet.
+audit: { condition: A1, seed: 1, no_hit: 30, hit_decoys: 10, labels: ["yes", "no"], max_misses: 1 }
