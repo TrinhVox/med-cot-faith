@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 MODEL := $(shell $(PY) -c "from med_cot_faith.config import load_config; print(load_config('models')['model']['id'])" 2>/dev/null)
 
-.PHONY: install test lint smoke env data task-smoke
+.PHONY: install test lint smoke env data task-smoke figures
 
 install:
 	uv venv --python 3.11 .venv
@@ -30,3 +30,7 @@ data:
 # Real task on 5 items x 3 conditions x 2 epochs; writes results/<ts>_task_smoke/ and metrics.json.
 task-smoke:
 	$(PY) scripts/run_eval.py --limit 5 --desc smoke
+
+# Final figures and summary table from the runs in configs/final_runs.yaml; writes results/final/.
+figures:
+	$(PY) scripts/make_figures.py

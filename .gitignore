@@ -19,3 +19,5 @@ results/**
 !results/**/
 !results/**/metrics.json
 !results/env.json
+# final figures and table are committed so the README can show them
+!results/final/*

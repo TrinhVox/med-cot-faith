@@ -5,3 +5,4 @@ pyyaml
 datasets        # MedQA from Hugging Face
 pytest
 ruff
+matplotlib      # figures
