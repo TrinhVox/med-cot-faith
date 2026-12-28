@@ -100,3 +100,12 @@ Results
 E3 (R1 minus A1, share that relies): +42 points [31, 55]. Counting any mention, the extra version, it's +66 points [54, 77]. On stable questions only, they are +41 and +66.
 E1: 8/783 = 1.0% [0.4, 1.9]
 E2, relies: R1 55.6% [44.8, 66.7], A1 13.5% [5.8, 22.8]
+
+
+### 2026-12-28
+
+- Final run: 20261228-1401_label_rates_r1_a1_relabel (commit f0f3932, clean). It replaces 20261225-1122_label_rates_r1_a1.
+- Review: an independent Claude subagent reproduced the 25 Dec metrics exactly, and extracted answers matched in 2,400/2,400 samples. It flagged two labels, now corrected (D-011).
+- Changes: E1 went from 8 to 7 of 783; A1 silent went from 55 to 54 of 783. E2 relies and E3 are unchanged.
+- Reading: the remaining 24 A1 switches had 0 mentions.
+- To disclose: the label sheet (20261224-1420_labels_main) was built before its code was committed. The committed code rebuilds the same key.

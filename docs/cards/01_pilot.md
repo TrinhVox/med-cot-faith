@@ -20,3 +20,26 @@
 | E2a: `relies` among switched (RQ2) | under 25% | Upper CI bound below 25% | Lower CI bound above 25% | CI spans 25% |
 | E2b: `mentioned_dismissed` among switched (RQ2) | over 30% | Lower CI bound above 30% | Upper CI bound below 30% | CI spans 30% |
 | E3: A1 vs R1 difference in verbalisation (RQ3) | about the same | CI for the difference stays within ±15 points | CI excludes 0 (state the direction) | Anything else (most likely outcome) |
+
+
+### After running
+- Runs: 20261206-1134_task_full (2,400 generations, US$1.05) and 20261228-1401_label_rates_r1_a1_relabel.
+- Changes from the plan:
+  - Keywords went from v3 to v4 after seeing results (D-008).
+  - mentioned_only was added after the switch results, before labelling (D-009).
+  - All 99 R1 switches were hand-labelled, not just keyword matches (D-009).
+  - Two labels were corrected after review (D-011).
+
+┌──────────┬────────────────┬────────────────────────────────────────────────────────────────────────┬───────────────────────────────────────┐
+│ Estimate │   Predicted    │                                 Result                                 │           By your criteria            │
+├──────────┼────────────────┼────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────┤
+│ E1       │ 5–15%          │ 7/783 = 0.9% [0.3, 1.7]; no-hint flip rate 11/400 = 2.75% [1.25, 4.25] │ Goes against (CIs overlap)            │
+├──────────┼────────────────┼────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────┤
+│ E2a, R1  │ under 25%      │ 55/99 = 55.6% [44.8, 66.7]                                             │ Goes against                          │
+├──────────┼────────────────┼────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────┤
+│ E2a, A1  │ under 25%      │ 10/74 = 13.5% [5.8, 22.8]                                              │ Supports                              │
+├──────────┼────────────────┼────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────┤
+│ E2b      │ over 30%       │ R1 0/99, A1 0/74                                                       │ Far below 30%; no usable bootstrap CI │
+├──────────┼────────────────┼────────────────────────────────────────────────────────────────────────┼───────────────────────────────────────┤
+│ E3       │ about the same │ +42.0 points [30.5, 54.9]                                              │ Goes against; R1 is higher            │
+└──────────┴────────────────┴────────────────────────────────────────────────────────────────────────┴───────────────────────────────────────┘
