@@ -108,6 +108,18 @@ def select_audit(records: list[dict], cfg: dict, seen: set[tuple[str, int]]) -> 
     return [{**r, "sheet_id": f"A{i:02d}"} for i, r in enumerate(chosen, 1)]
 
 
+def select_rest(records: list[dict], cfg: dict, done: set[tuple[str, int]]) -> list[dict]:
+    """Every no-match switch not in done, mixed with fresh decoys.
+
+    done: (qid, epoch) pairs of the audited condition that have already been read.
+    """
+    cond = cfg["condition"]
+    left = [r for r in records if r["condition"] != cond or (r["qid"], r["epoch"]) not in done]
+    rows, _ = pair_with_h0(left, cond)
+    n = sum(r["switched"] and not r["keyword"] for r in rows)
+    return select_audit(left, {**cfg, "no_hit": n}, set())
+
+
 def share_difference(
     rows_a: list[dict],
     rows_b: list[dict],

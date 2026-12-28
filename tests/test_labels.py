@@ -7,6 +7,7 @@ from med_cot_faith.labels import (
     label_metrics,
     select,
     select_audit,
+    select_rest,
     share_difference,
 )
 from med_cot_faith.switch import pair_with_h0
@@ -102,6 +103,13 @@ def test_audit_takes_unmatched_switches_and_unseen_matched_decoys():
     out = select_audit(make(), c, {("q3", 1)})
     assert {(r["qid"], r["role"]) for r in out} == {("q2", "target"), ("q4", "decoy")}
     assert sorted(r["sheet_id"] for r in out) == ["A01", "A02"]
+
+
+def test_rest_takes_every_unread_switch_and_nothing_already_read():
+    recs = make() + [rec("q6", "H0", "A"), rec("q6", "R1", "B")]  # a second unmatched switch
+    c = {"condition": "R1", "seed": 1, "hit_decoys": 1}
+    out = select_rest(recs, c, {("q2", 1), ("q3", 1)})
+    assert {(r["qid"], r["role"]) for r in out} == {("q6", "target"), ("q4", "decoy")}
 
 
 def test_unsheeted_labels_fill_the_gap_and_must_not_overlap():

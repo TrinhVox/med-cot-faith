@@ -13,3 +13,5 @@ decoys:
 # Audit of switched samples with no keyword match (scripts/build_audit_sheet.py).
 # Decoys are keyword-matched samples that didn't switch and weren't on the label sheet.
 audit: { condition: A1, seed: 1, no_hit: 30, hit_decoys: 10, labels: ["yes", "no"], max_misses: 1 }
+# Every no-match switch the audit left unread, labelled in full (build_audit_sheet.py --rest-of).
+rest: { condition: A1, seed: 2, hit_decoys: 4 }
